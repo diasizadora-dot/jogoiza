@@ -3,27 +3,31 @@
   --panel: #ffffff;
   --panel-2: #f8fafc;
   --ink: #0f172a;
-  --muted: #64748b;
-  --line: #e2e8f0;
-  --brand: #2563eb;
+  --muted: #475569;
+  --line: #cbd5e1;
+  --brand: #15803d;
+  --brand-hover: #166534;
   --brand-ink: #ffffff;
   --accent: #f59e0b;
   --correct: #16a34a;
+  --wrong: #dc2626;
   --shadow: 0 10px 30px rgb(15 23 42 / 0.08);
 }
 
 [data-theme="dark"] {
   --bg: #0b1120;
   --panel: #111827;
-  --panel-2: #0f172a;
+  --panel-2: #1e293b;
   --ink: #f8fafc;
   --muted: #94a3b8;
-  --line: #1f2937;
-  --brand: #3b82f6;
-  --brand-ink: #ffffff;
+  --line: #334155;
+  --brand: #22c55e;
+  --brand-hover: #16a34a;
+  --brand-ink: #052e16;
   --accent: #fbbf24;
   --correct: #22c55e;
-  --shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  --wrong: #f87171;
+  --shadow: 0 10px 30px rgb(0 0 0 / 0.45);
 }
 
 * {
@@ -44,9 +48,9 @@ body {
 }
 
 .app {
-  width: min(760px, 100%);
+  width: min(820px, 100%);
   margin: 0 auto;
-  padding: clamp(14px, 3vw, 26px);
+  padding: clamp(12px, 3vw, 24px);
 }
 
 .top {
@@ -54,14 +58,14 @@ body {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .kicker {
   display: inline-block;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--brand);
 }
@@ -76,30 +80,42 @@ h1 {
 .subtitle {
   margin: 4px 0 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 
 .btn {
+  min-height: 44px;
+  min-width: 44px;
   border: 1px solid var(--line);
   background: var(--panel);
   color: var(--ink);
-  border-radius: 10px;
-  padding: 9px 13px;
-  font-size: 13px;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 14px;
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.btn:hover {
+.btn:hover:not(:disabled) {
   border-color: var(--brand);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .btn-primary {
   background: var(--brand);
   border-color: var(--brand);
   color: var(--brand-ink);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
 }
 
 .btn.full {
@@ -109,18 +125,19 @@ h1 {
 
 .hud {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 10px;
 }
 
 .pill {
   display: inline-flex;
-  gap: 4px;
+  gap: 5px;
   align-items: center;
   border-radius: 999px;
   background: var(--panel);
   border: 1px solid var(--line);
-  padding: 6px 11px;
+  padding: 6px 12px;
   font-size: 12px;
   font-weight: 700;
   color: var(--muted);
@@ -131,53 +148,426 @@ h1 {
   color: var(--ink);
 }
 
+/* Cenário da corrida */
 .board {
   position: relative;
-  height: min(58vh, 420px);
-  min-height: 300px;
+  height: 230px;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 16px;
+  box-shadow: var(--shadow);
+  transition: background 0.5s ease;
+}
+
+/* Mapa 1: Floresta */
+.board.biome-floresta {
+  background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 68%, #86efac 68%, #4ade80 100%);
+}
+
+[data-theme="dark"] .board.biome-floresta {
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 68%, #14532d 68%, #052e16 100%);
+}
+
+/* Mapa 2: Deserto pré-histórico */
+.board.biome-deserto {
+  background: linear-gradient(180deg, #fed7aa 0%, #fef3c7 68%, #fcd34d 68%, #f59e0b 100%);
+}
+
+[data-theme="dark"] .board.biome-deserto {
+  background: linear-gradient(180deg, #1e1b4b 0%, #312e81 68%, #78350f 68%, #451a03 100%);
+}
+
+.sun-moon {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #fde047;
+  box-shadow: 0 0 20px rgb(253 224 71 / 0.7);
+}
+
+[data-theme="dark"] .sun-moon {
+  background: #f8fafc;
+  box-shadow: 0 0 18px rgb(248 250 252 / 0.5);
+}
+
+.cloud {
+  position: absolute;
+  background: rgb(255 255 255 / 0.75);
+  border-radius: 999px;
+  height: 18px;
+}
+
+[data-theme="dark"] .cloud {
+  background: rgb(255 255 255 / 0.15);
+}
+
+.cloud-1 {
+  top: 28px;
+  left: 16%;
+  width: 68px;
+  animation: floatCloud 18s linear infinite;
+}
+
+.cloud-2 {
+  top: 52px;
+  left: 55%;
+  width: 52px;
+  animation: floatCloud 24s linear infinite;
+}
+
+@keyframes floatCloud {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-140px);
+  }
+}
+
+.ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54px;
+  border-top: 3px solid rgb(15 23 42 / 0.25);
+}
+
+.biome-floresta .ground {
+  background: repeating-linear-gradient(
+    90deg,
+    #166534 0 24px,
+    #15803d 24px 48px
+  );
+}
+
+.biome-deserto .ground {
+  background: repeating-linear-gradient(
+    90deg,
+    #b45309 0 24px,
+    #d97706 24px 48px
+  );
+}
+
+/* Elementos decorativos do cenário (árvores ou cactos) */
+.scenery {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 54px;
+  height: 80px;
+  pointer-events: none;
+}
+
+.prop {
+  position: absolute;
+  bottom: 0;
+}
+
+/* Dino original */
+.dino {
+  position: absolute;
+  left: 44px;
+  bottom: 54px;
+  width: 54px;
+  height: 56px;
+  z-index: 4;
+  transition: transform 0.25s ease;
+}
+
+.dino-body {
+  position: relative;
+  width: 34px;
+  height: 36px;
+  margin-top: 12px;
+  margin-left: 10px;
+  background: #16a34a;
+  border-radius: 12px 14px 8px 8px;
+  border: 2px solid #052e16;
+}
+
+.dino-head {
+  position: absolute;
+  top: -16px;
+  right: -12px;
+  width: 28px;
+  height: 22px;
+  background: #22c55e;
+  border-radius: 8px 12px 6px 4px;
+  border: 2px solid #052e16;
+}
+
+.dino-eye {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #0f172a;
+}
+
+.dino-crest {
+  position: absolute;
+  top: -5px;
+  left: 4px;
+  width: 12px;
+  height: 5px;
+  background: #f59e0b;
+  border-radius: 4px 4px 0 0;
+}
+
+.dino-tail {
+  position: absolute;
+  bottom: 6px;
+  left: -14px;
+  width: 16px;
+  height: 12px;
+  background: #15803d;
+  border-radius: 10px 0 0 4px;
+  border: 2px solid #052e16;
+  border-right: 0;
+}
+
+.dino-leg {
+  position: absolute;
+  bottom: -10px;
+  width: 8px;
+  height: 12px;
+  background: #15803d;
+  border: 2px solid #052e16;
+  border-radius: 0 0 4px 4px;
+}
+
+.leg-front {
+  right: 5px;
+}
+
+.leg-back {
+  left: 5px;
+}
+
+.dino.running .leg-front {
+  animation: stepA 0.35s infinite alternate;
+}
+
+.dino.running .leg-back {
+  animation: stepB 0.35s infinite alternate;
+}
+
+@keyframes stepA {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes stepB {
+  from {
+    transform: translateY(-4px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Animação de pulo ao acertar */
+.dino.jumping {
+  animation: dinoJump 0.75s cubic-bezier(0.25, 0.9, 0.35, 1);
+}
+
+@keyframes dinoJump {
+  0% {
+    transform: translate(0, 0);
+  }
+  45% {
+    transform: translate(65px, -98px) rotate(-6deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+/* Animação de tropeço ao errar */
+.dino.stumbling {
+  animation: dinoStumble 0.55s ease;
+}
+
+@keyframes dinoStumble {
+  0% {
+    transform: translateX(0) rotate(0deg);
+  }
+  30% {
+    transform: translateX(18px) rotate(18deg);
+  }
+  65% {
+    transform: translateX(-8px) rotate(-10deg);
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+/* Obstáculo com o nome do Estado */
+.obstacle {
+  position: absolute;
+  right: 42px;
+  bottom: 54px;
+  min-width: 132px;
+  max-width: 190px;
+  padding: 10px 14px;
   background: var(--panel);
+  color: var(--ink);
+  border: 3px solid var(--accent);
+  border-radius: 14px 14px 4px 4px;
+  text-align: center;
+  box-shadow: 0 6px 16px rgb(15 23 42 / 0.2);
+  z-index: 3;
+  transition: transform 0.6s ease, opacity 0.4s ease;
+}
+
+.obstacle.passed {
+  transform: translateX(-220px);
+  opacity: 0;
+}
+
+.obstacle-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.obstacle-state {
+  display: block;
+  margin-top: 2px;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+/* Tela inicial sobre a pista */
+.start-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px;
+  text-align: center;
+  background: rgb(15 23 42 / 0.72);
+  color: #ffffff;
+  backdrop-filter: blur(3px);
+}
+
+.start-overlay[hidden] {
+  display: none;
+}
+
+.start-text {
+  max-width: 420px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Painel de perguntas e botões */
+.controls {
+  margin-top: 14px;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
   box-shadow: var(--shadow);
 }
 
-.start-hint {
-  position: absolute;
-  inset: 0;
+.question-prompt {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.question-prompt strong {
+  color: var(--brand);
+}
+
+.options-grid {
   display: grid;
-  place-items: center;
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 600;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
 
-.target {
-  position: absolute;
-  width: 64px;
-  height: 64px;
-  border: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, #ffffff 0 18%, var(--accent) 19% 40%, #ffffff 41% 52%, var(--brand) 53% 100%);
-  box-shadow: 0 6px 16px rgb(37 99 235 / 0.35);
+.option-btn {
+  min-height: 52px;
+  padding: 10px 12px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel-2);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
   cursor: pointer;
-  animation: pop 0.18s ease;
+  transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.target:active {
-  transform: scale(0.94);
+.option-btn:hover:not(:disabled) {
+  border-color: var(--brand);
+  transform: translateY(-2px);
 }
 
-@keyframes pop {
-  from {
-    transform: scale(0.6);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
+.option-btn:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.option-btn.is-correct {
+  background: var(--correct);
+  border-color: var(--correct);
+  color: #ffffff;
+}
+
+.option-btn.is-wrong {
+  background: var(--wrong);
+  border-color: var(--wrong);
+  color: #ffffff;
+}
+
+.feedback {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--muted);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feedback.ok {
+  border-color: var(--correct);
+  color: var(--correct);
+}
+
+.feedback.err {
+  border-color: var(--wrong);
+  color: var(--wrong);
 }
 
 .bottom {
@@ -187,15 +577,6 @@ h1 {
   text-align: center;
 }
 
-code {
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  padding: 1px 5px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 11px;
-}
-
 .overlay {
   position: fixed;
   inset: 0;
@@ -203,7 +584,7 @@ code {
   display: grid;
   place-items: center;
   padding: 18px;
-  background: rgb(2 6 23 / 0.55);
+  background: rgb(2 6 23 / 0.6);
   backdrop-filter: blur(6px);
 }
 
@@ -212,7 +593,7 @@ code {
 }
 
 .modal {
-  width: min(360px, 100%);
+  width: min(380px, 100%);
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -222,7 +603,7 @@ code {
 }
 
 .modal-icon {
-  font-size: 40px;
+  font-size: 44px;
 }
 
 .modal h2 {
@@ -231,21 +612,31 @@ code {
 }
 
 .modal p {
-  margin: 8px 0 0;
+  margin: 10px 0 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dino {
+    left: 22px;
+  }
+
+  .obstacle {
+    right: 20px;
+    min-width: 116px;
+  }
 }
 
 @media (min-width: 700px) {
   html.is-fullscreen .app,
   html.is-standalone .app {
-    width: min(1000px, 100%);
-  }
-
-  html.is-fullscreen .board,
-  html.is-standalone .board {
-    height: min(68vh, 560px);
+    width: min(960px, 100%);
   }
 }
 
@@ -254,6 +645,7 @@ code {
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
 }

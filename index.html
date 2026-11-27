@@ -4,41 +4,84 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
+    <title>Dino Brasil — Corrida das Capitais</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div class="app">
       <header class="top">
         <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
+          <span class="kicker">Geografia • Estados e Capitais</span>
+          <h1 id="title">Dino Brasil</h1>
+          <p class="subtitle">Escolha a capital certa para o dino pular cada obstáculo!</p>
         </div>
         <button id="restart" class="btn" type="button">Reiniciar</button>
       </header>
 
       <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
+        <div class="hud" aria-label="Placar da corrida">
+          <span class="pill">Rodada: <strong id="round">1</strong>/<span id="total">8</span></span>
+          <span class="pill">Pontos: <strong id="score">0</strong></span>
+          <span class="pill">Chances: <strong id="lives">❤️❤️❤️</strong></span>
+          <span class="pill">Cenário: <strong id="biome">Floresta</strong></span>
           <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
         </div>
 
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
+        <div id="board" class="board biome-floresta" aria-label="Pista de corrida do Dino Brasil">
+          <div class="sky-decor" aria-hidden="true">
+            <div class="sun-moon"></div>
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+          </div>
+
+          <div class="scenery" id="scenery" aria-hidden="true"></div>
+
+          <div id="dino" class="dino running" aria-label="Dino corredor">
+            <div class="dino-body">
+              <div class="dino-head">
+                <div class="dino-eye"></div>
+                <div class="dino-crest"></div>
+              </div>
+              <div class="dino-tail"></div>
+              <div class="dino-leg leg-front"></div>
+              <div class="dino-leg leg-back"></div>
+            </div>
+          </div>
+
+          <div id="obstacle" class="obstacle" aria-live="polite">
+            <span class="obstacle-label">ESTADO</span>
+            <strong id="state-name" class="obstacle-state">Paraná</strong>
+          </div>
+
+          <div class="ground" aria-hidden="true"></div>
+
+          <div id="start-overlay" class="start-overlay">
+            <p class="start-text">O dino encontrou barreiras pelos estados do Brasil! Acerte a capital para ele saltar.</p>
+            <button id="start-btn" class="btn btn-primary" type="button">Começar Corrida</button>
+          </div>
         </div>
+
+        <section class="controls" aria-label="Escolha a capital do estado">
+          <p id="question-prompt" class="question-prompt">
+            Qual é a capital de <strong id="prompt-state">Paraná</strong>?
+          </p>
+          <div id="options" class="options-grid"></div>
+          <p id="feedback" class="feedback" role="status" aria-live="polite">
+            Toque em começar para iniciar a corrida!
+          </p>
+        </section>
       </main>
 
       <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
+        <p>Dino Brasil • Turma 8º C • Programação e Robótica</p>
       </footer>
     </div>
 
     <div id="result" class="overlay" hidden>
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
+        <div id="result-icon" class="modal-icon" aria-hidden="true">🏆</div>
+        <h2 id="result-title">Fim de corrida!</h2>
+        <p id="result-text">Você concluiu o desafio.</p>
         <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
       </div>
     </div>
