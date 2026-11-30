@@ -1,16 +1,16 @@
 {
-  "slug": "meu-jogo",
-  "title": "Nome do meu jogo",
-  "author": "Seu nome",
-  "authorClass": "Sua turma",
-  "discipline": "Matemática",
-  "grades": ["6º", "7º"],
-  "tags": ["palavra-chave", "outra-palavra"],
-  "description": "Uma frase curta que explica o que o jogo ensina.",
-  "instructions": "Como jogar, em uma ou duas frases.",
-  "duration": 5,
+  "slug": "dino-brasil",
+  "title": "Dino Brasil",
+  "author": "Estudante do 8º C",
+  "authorClass": "8º C",
+  "discipline": "Programação e Robótica",
+  "grades": ["6º", "7º", "8º", "9º"],
+  "tags": ["geografia", "capitais", "brasil", "corrida"],
+  "description": "Ajude o dino a cruzar a floresta e o deserto acertando as capitais dos estados do Brasil.",
+  "instructions": "Clique em Começar Corrida e escolha a capital certa para o dino pular cada obstáculo. Você tem 3 chances para completar as 8 rodadas.",
+  "duration": 3,
   "version": "1.0.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-02"
+  "createdAt": "2026-11-30"
 }
